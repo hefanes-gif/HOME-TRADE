@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home Trade Ultimate</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+background:#050b16;
+color:white;
+overflow-x:hidden;
+}
+
+:root{
+--primary:#2563eb;
+--success:#10b981;
+--danger:#ef4444;
+--warning:#f59e0b;
+--card:#0f172a;
+--dark:#020617;
+--border:rgba(255,255,255,.08);
+--muted:#94a3b8;
+}
+
+.container{
+display:grid;
+grid-template-columns:280px 1fr;
+min-height:100vh;
+}
+
+.sidebar{
+background:#020617;
+padding:24px;
+border-right:1px solid var(--border);
+position:sticky;
+top:0;
+height:100vh;
+overflow:auto;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:12px;
+margin-bottom:35px;
+}
+
+.logo-icon{
+width:55px;
+height:55px;
+border-radius:16px;
+background:linear-gradient(135deg,#2563eb,#06b6d4);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:24px;
+font-weight:800;
+}
+
+.menu{
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+.menu button{
+background:transparent;
+border:none;
+color:#cbd5e1;
+padding:14px 16px;
+text-align:left;
+border-radius:14px;
+cursor:pointer;
+transition:.3s;
+font-size:15px;
+font-weight:600;
+}
+
+.menu button:hover,.menu button.active{
+background:rgba(37,99,235,.15);
+color:white;
+}
+
+.main{
+padding:28px;
+}
+
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:25px;
+flex-wrap:wrap;
+gap:15px;
+}
+
+.search{
+padding:14px 16px;
+border-radius:14px;
+border:1px solid var(--border);
+background:#0f172a;
+color:white;
+width:320px;
+}
+
+.row{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:20px;
+margin-bottom:24px;
+}
+
+.card{
+background:var(--card);
+border:1px solid var(--border);
+padding:24px;
+border-radius:24px;
+box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+
+.stat h2{
+font-size:34px;
+margin:10px 0;
+}
+
+.muted{
+color:var(--muted);
+}
+
+.green{color:var(--success);}
+.red{color:var(--danger);}
+.yellow{color:var(--warning);}
+
+.grid-two{
+display:grid;
+grid-template-columns:2fr 1fr;
+gap:20px;
+margin-bottom:24px;
+}
+
+.market-item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:14px;
+border-radius:14px;
+background:rgba(255,255,255,.03);
+margin-top:12px;
+}
+
+.trade-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+margin-bottom:24px;
+}
+
+input,select{
+width:100%;
+padding:14px;
+margin-top:14px;
+border-radius:14px;
+border:1px solid var(--border);
+background:#091120;
+color:white;
+}
+
+.btn{
+width:100%;
+padding:14px;
+border:none;
+border-radius:14px;
+font-weight:700;
+margin-top:14px;
+cursor:pointer;
+transition:.3s;
+}
+
+.btn:hover{
+transform:translateY(-2px);
+}
+
+.buy{background:var(--success);color:white;}
+.sell{background:var(--danger);color:white;}
+.primary{background:var(--primary);color:white;}
+.warning{background:var(--warning);color:black;}
+
+.badge{
+padding:6px 10px;
+border-radius:999px;
+font-size:12px;
+font-weight:700;
+}
+
+.badge-success{
+background:rgba(16,185,129,.15);
+color:var(--success);
+}
+
+.badge-danger{
+background:rgba(239,68,68,.15);
+color:var(--danger);
+}
+
+.badge-warning{
+background:rgba(245,158,11,.15);
+color:var(--warning);
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+th,td{
+padding:16px;
+border-bottom:1px solid var(--border);
+text-align:left;
+}
+
+.wallet-card{
+background:linear-gradient(135deg,#1d4ed8,#0f172a);
+}
+
+.live-box{
+background:rgba(16,185,129,.12);
+padding:12px;
+border-radius:12px;
+margin-top:18px;
+}
+
+.footer{
+text-align:center;
+padding:30px 0 10px;
+color:var(--muted);
+}
+
+@media(max-width:1000px){
+.grid-two,.trade-grid{
+grid-template-columns:1fr;
+}
+}
+
+@media(max-width:850px){
+.container{
+grid-template-columns:1fr;
+}
+
+.sidebar{
+height:auto;
+position:relative;
+}
+
+.search{
+width:100%;
+}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<aside class="sidebar">
+<div class="logo">
+<div class="logo-icon">H</div>
+<div>
+<h2>Home Trade</h2>
+<p class="muted">Ultimate Trading Demo</p>
+</div>
+</div>
+
+<div class="menu">
+<button class="active">Dashboard</button>
+<button onclick="menuAlert('Portfolio Loaded')">Portfolio</button>
+<button onclick="menuAlert('Forex Markets Active')">Forex</button>
+<button onclick="menuAlert('Crypto Markets Active')">Crypto</button>
+<button onclick="menuAlert('Stocks Markets Active')">Stocks</button>
+<button onclick="menuAlert('Copy Trading Enabled')">Copy Trading</button>
+<button onclick="menuAlert('Trading Bots Running')">Trading Bots</button>
+<button onclick="menuAlert('Analytics Opened')">Analytics</button>
+<button onclick="menuAlert('Wallet Connected')">Wallet</button>
+<button onclick="menuAlert('Security Protected')">Security</button>
+<button onclick="menuAlert('Notifications Opened')">Notifications</button>
+<button onclick="menuAlert('Settings Loaded')">Settings</button>
+</div>
+</aside>
+
+<main class="main">
+
+<div class="topbar">
+<div>
+<h1 style="font-size:38px">Home Trade Live Account</h1>
+<p class="muted">Full simulated trading experience with real account behavior</p>
+</div>
+
+<div>
+<input type="text" class="search" placeholder="Search BTC, ETH, GOLD, EUR/USD...">
+</div>
+</div>
+
+<div class="row">
+<div class="card stat wallet-card">
+<p class="muted">Wallet Balance</p>
+<h2 id="balance">$100,000</h2>
+<p class="green">+18.4% this month</p>
+</div>
+
+<div class="card stat">
+<p class="muted">Total Profit</p>
+<h2 class="green" id="profit">+$12,450</h2>
+<p class="green">Live profit updates</p>
+</div>
+
+<div class="card stat">
+<p class="muted">Open Trades</p>
+<h2 id="openTrades">8</h2>
+<p class="yellow">Markets currently active</p>
+</div>
+
+<div class="card stat">
+<p class="muted">Account Status</p>
+<h2>VERIFIED</h2>
+<p class="green">KYC Approved</p>
+</div>
+</div>
+
+<div class="grid-two">
+<div class="card">
+<h2>Portfolio Analytics</h2>
+<p class="muted">Live account performance</p>
+<canvas id="chart" style="margin-top:20px"></canvas>
+</div>
+
+<div class="card">
+<h2>Live Markets</h2>
+
+<div class="market-item">
+<div>
+<strong>BTC/USD</strong>
+<p class="muted">Bitcoin</p>
+</div>
+<div class="green">+4.8%</div>
+</div>
+
+<div class="market-item">
+<div>
+<strong>ETH/USD</strong>
+<p class="muted">Ethereum</p>
+</div>
+<div class="green">+2.2%</div>
+</div>
+
+<div class="market-item">
+<div>
+<strong>XAU/USD</strong>
+<p class="muted">Gold</p>
+</div>
+<div class="red">-0.7%</div>
+</div>
+
+<div class="market-item">
+<div>
+<strong>EUR/USD</strong>
+<p class="muted">Forex</p>
+</div>
+<div class="green">+1.3%</div>
+</div>
+
+<div class="market-item">
+<div>
+<strong>NASDAQ</strong>
+<p class="muted">Stocks</p>
+</div>
+<div class="green">+3.4%</div>
+</div>
+
+<div class="live-box">
+<strong>LIVE MODE:</strong> Demo trading environment fully active.
+</div>
+</div>
+</div>
+
+<div class="trade-grid">
+
+<div class="card">
+<h2>Execute Trade</h2>
+<p class="muted">Trade crypto, forex, stocks and commodities</p>
+
+<select id="asset">
+<option>BTC/USD</option>
+<option>ETH/USD</option>
+<option>XAU/USD</option>
+<option>EUR/USD</option>
+<option>NASDAQ</option>
+</select>
+
+<input type="number" id="amount" placeholder="Trade Amount">
+
+<select id="leverage">
+<option>1x</option>
+<option>5x</option>
+<option>10x</option>
+<option>20x</option>
+<option>50x</option>
+</select>
+
+<input type="text" placeholder="Stop Loss">
+<input type="text" placeholder="Take Profit">
+
+<button class="btn buy" onclick="executeTrade('BUY')">BUY TRADE</button>
+<button class="btn sell" onclick="executeTrade('SELL')">SELL TRADE</button>
+<button class="btn primary" onclick="depositFunds()">DEPOSIT DEMO FUNDS</button>
+<button class="btn warning" onclick="withdrawFunds()">WITHDRAW</button>
+</div>
+
+<div class="card">
+<h2>Advanced Features</h2>
+
+<div class="market-item">
+<div>
+<strong>2FA Authentication</strong>
+<p class="muted">Account secured</p>
+</div>
+<span class="badge badge-success">ACTIVE</span>
+</div>
+
+<div class="market-item">
+<div>
+<strong>Trading Bot</strong>
+<p class="muted">AI auto-trading</p>
+</div>
+<span class="badge badge-success">RUNNING</span>
+</div>
+
+<div class="market-item">
+<div>
+<strong>Copy Trading</strong>
+<p class="muted">Professional traders connected</p>
+</div>
+<span class="badge badge-success">LIVE</span>
+</div>
+
+<div class="market-item">
+<div>
+<strong>API Access</strong>
+<p class="muted">External integrations enabled</p>
+</div>
+<span class="badge badge-success">READY</span>
+</div>
+
+<div class="market-item">
+<div>
+<strong>Withdrawal Status</strong>
+<p class="muted">Instant payouts enabled</p>
+</div>
+<span class="badge badge-warning">FAST</span>
+</div>
+
+<div style="margin-top:20px">
+<button class="btn primary" onclick="startBot()">START AI BOT</button>
+<button class="btn sell" onclick="stopBot()">STOP BOT</button>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>Live Trade History</h2>
+<p class="muted">All executed trades and transactions</p>
+
+<table>
+<thead>
+<tr>
+<th>Asset</th>
+<th>Action</th>
+<th>Amount</th>
+<th>Status</th>
+<th>P/L</th>
+</tr>
+</thead>
+<tbody id="history">
+<tr>
+<td>BTC/USD</td>
+<td>BUY</td>
+<td>$4,000</td>
+<td><span class="badge badge-success">Completed</span></td>
+<td class="green">+$620</td>
+</tr>
+<tr>
+<td>ETH/USD</td>
+<td>SELL</td>
+<td>$2,500</td>
+<td><span class="badge badge-success">Completed</span></td>
+<td class="green">+$280</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="footer">
+© 2026 Home Trade Ultimate Platform - Demo Trading Environment
+</div>
+
+</main>
+</div>
+
+<script>
+const ctx=document.getElementById('chart');
+
+new Chart(ctx,{
+ type:'line',
+ data:{
+ labels:['Jan','Feb','Mar','Apr','May','Jun','Jul'],
+ datasets:[{
+ label:'Portfolio Growth',
+ data:[12000,18000,24000,30000,48000,72000,100000],
+ borderColor:'#3b82f6',
+ backgroundColor:'rgba(59,130,246,.15)',
+ fill:true,
+ tension:.4,
+ borderWidth:3
+ }]
+ },
+ options:{
+ responsive:true,
+ plugins:{
+ legend:{labels:{color:'white'}}
+ },
+ scales:{
+ x:{ticks:{color:'#94a3b8'}},
+ y:{ticks:{color:'#94a3b8'}}
+ }
+ }
+});
+
+let balance=100000;
+let profit=12450;
+let trades=8;
+
+function updateUI(){
+ document.getElementById('balance').innerText='$'+balance.toLocaleString();
+ document.getElementById('profit').innerText='+'+'$'+profit.toLocaleString();
+ document.getElementById('openTrades').innerText=trades;
+}
+
+function executeTrade(type){
+ const asset=document.getElementById('asset').value;
+ const amount=parseFloat(document.getElementById('amount').value);
+
+ if(!amount || amount<=0){
+ alert('Enter valid trade amount');
+ return;
+ }
+
+ trades++;
+
+ let pnl=Math.floor(Math.random()*2000)-400;
+ profit+=pnl;
+ balance+=pnl;
+
+ updateUI();
+
+ let row=document.createElement('tr');
+ row.innerHTML=`
+ <td>${asset}</td>
+ <td>${type}</td>
+ <td>$${amount}</td>
+ <td><span class="badge badge-success">Executed</span></td>
+ <td class="${pnl>=0?'green':'red'}">${pnl>=0?'+':''}$${pnl}</td>
+ `;
+
+ document.getElementById('history').prepend(row);
+
+ alert(type+' trade executed successfully!');
+}
+
+function depositFunds(){
+ balance+=10000;
+ updateUI();
+ alert('Demo deposit completed successfully');
+}
+
+function withdrawFunds(){
+ if(balance<5000){
+ alert('Insufficient balance');
+ return;
+ }
+
+ balance-=5000;
+ updateUI();
+ alert('Withdrawal processed successfully');
+}
+
+function startBot(){
+ alert('AI Trading Bot Started Successfully');
+}
+
+function stopBot(){
+ alert('AI Trading Bot Stopped');
+}
+
+function menuAlert(text){
+ alert(text);
+}
+
+setInterval(()=>{
+ let randomMove=Math.floor(Math.random()*500)-200;
+ balance+=randomMove;
+ updateUI();
+},7000);
+</script>
+
+</body>
+</html>
